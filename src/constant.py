@@ -6,6 +6,8 @@ import numpy as np
 sigma_t = 6.6524e-25  # Section efficace de Thomson (cm²)
 m_e = 9.1094e-28      # Masse de l'électron (g)
 c = 2.9979e10         # Vitesse de la lumière (cm/s)
+e = 4.8032047e-10      # statC (esu)
+h_planck = 6.62607015e-27     # erg*s
 
 # ==========================================
 # 2. Paramètres du modèle astrophysique
@@ -24,4 +26,5 @@ u_b = B**2 / (8 * np.pi)                        # Densité d'énergie magnétiqu
 K = (4 * u_b * sigma_t) / (3 * m_e * c)          # Coefficient de perte synchrotron (s⁻¹)
 T_ad = R / c     
 print('le temps d\'échappement est :', T_ad, 's')                              # Temps d'échappement (s)
-gamma_c = 1.0 / (K * T_ad)                       # Facteur de Lorentz critique
+gamma_c = 1.0 / (K * T_ad)  
+                    # Facteur de Lorentz critique
