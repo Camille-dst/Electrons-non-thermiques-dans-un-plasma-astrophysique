@@ -5,7 +5,9 @@ from res_num_Euler_explicite import solve_euler_explicit
 
 R_values = np.array([10e13 ,10e14 ,10e15 ,10e16])
 
-'''on redifinie les constantes qui ont un rapport avec R'''
+'''on redifinie les constantes qui ont un rapport avec R 
+car on veut tester pour différentes valeurs de R comment la distribution 
+d'electon évolue'''
 T_ad_values = R_values / c  
 gamma_c_values = 1.0 / (K * T_ad_values)
 

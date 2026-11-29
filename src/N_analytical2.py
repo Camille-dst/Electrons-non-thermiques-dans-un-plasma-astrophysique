@@ -4,27 +4,7 @@ from scipy.integrate import quad
 from N_approx import N_approx
 from N_analytical import N_analytical_exp, integrer_Q_y_exp
 #from constant import gamma_c, K, gamma_min, gamma_max, s, Q_0
-'''
-# Constantes physiques (CGS)
-sigma_T = 6.6524e-25  # cm^2
-m_e = 9.1094e-28      # g
-c = 2.9979e10         # cm/s
 
-# Paramètres du problème
-B = 1                 # G
-R = 10e15             # cm
-s = 2                 # Indice spectral
-gamma_min = 10
-gamma_max = 10e6
-Q_0 = 1               # Normalisation
-
-# Grandeurs dérivées
-u_B = B**2 / (8 * np.pi)
-K = 4 * u_B * sigma_T / (3 * m_e * c)
-t_ad = R / c
-gamma_c = 1 / (K * t_ad)
-
-'''
 from constant import gamma_c, K, gamma_min, gamma_max, s, Q_0, T_ad
 
 K_norm = Q_0 * T_ad

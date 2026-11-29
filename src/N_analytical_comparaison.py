@@ -7,6 +7,10 @@ from constant import gamma_c, K, gamma_min, gamma_max, s, Q_0, T_ad
 from N_approx import N_approx
 from N_analytical import N_analytical_exp  
 
+'''
+definition des valeurs analytique suivant le papier et Eq 2.28
+Ona a d'abord definie les intégrale, que l'on a resolue grâce à a quad'''
+
 # Normalisation physique pour l'approximation Éq. 2.28
 K_norm = Q_0 * T_ad
 

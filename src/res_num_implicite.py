@@ -3,6 +3,10 @@ import matplotlib.pyplot as plt
 from constant import gamma_c, K, gamma_min, gamma_max, s, Q_0, T_ad
 from N_analytical_comparaison import N_analytical_exp, N_analytical_pure
 
+'''
+Resolution de la distribution d'electron suivant le modèlel'équation suivante 
+(Ghisellini 2013, Eq. 3.2), en utilisant la méthode Euler implicite.
+'''
 
 def solve_euler_implicit(gamma, s, Q_0, gamma_min, gamma_max, K, T_ad, safety_factor=0.5, t_max = 5*T_ad):
 

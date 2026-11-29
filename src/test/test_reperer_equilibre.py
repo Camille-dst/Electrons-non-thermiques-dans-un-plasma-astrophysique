@@ -4,6 +4,11 @@ from constant import gamma_c, K, s, Q_0, T_ad, gamma_max, gamma_min
 from res_num_implicite import solve_euler_implicit 
 from N_analytical_comparaison import N_analytical_pure
 
+'''
+on trace l'evolution de la distribution  pour un grands nombres de valeurs de temps
+pour regarder si on a pas arreté trop tot et que l'on attend bien la distribution 
+que l'on veut'''
+
 def test_repere_equilibre_avec_fonction_fixe(gamma_min, gamma_max, gamma):
 
     #snapshot_times = [0.0, 50.0, 200.0, 1000.0, 5000.0]
