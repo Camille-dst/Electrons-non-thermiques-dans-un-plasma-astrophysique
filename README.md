@@ -71,7 +71,27 @@ Tous les paramètres sont dans `ParametresPlasma`
 
 ## Organisation du dépôt
 
-(arbre de la section 1)
+electrons-non-thermiques/
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── docs/
+│   └── rapport.pdf
+├── src/electrons_non_thermiques/
+│   ├── __init__.py
+│   ├── constantes.py          # constantes physiques uniquement (CGS)
+│   ├── parametres.py          # classe ParametresPlasma (B, R, s, ...)
+│   ├── injection.py           # Q(γ) : loi de puissance (+ coupure exp.)
+│   ├── analytique.py          # solution stationnaire + approximation Éq. 2.28
+│   ├── solveurs/
+│   │   ├── euler_explicite.py # option refroidissement=False
+│   │   └── euler_implicite.py
+│   ├── synchrotron.py         # fonction F(x), émissivité
+│   └── photons.py             # n_ν(ν), n(ε)
+├── scripts/                   # un script = une figure du rapport
+├── tests/                     # vrais tests pytest
+├── notebooks/
+└── figures/
 
 ## Reproduire les figures du rapport
 
