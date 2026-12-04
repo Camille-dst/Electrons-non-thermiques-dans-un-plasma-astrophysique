@@ -95,6 +95,7 @@ electrons-non-thermiques/
 ├── notebooks/
 └── figures/
 
+````markdown
 ## Reproduire les figures du rapport
 
 | Figure du rapport | Script | Sortie |
