@@ -115,7 +115,7 @@ if __name__ == "__main__":
     plt.ylabel(r'$N(\gamma)*\gamma^2$ [u.a.]', fontsize=12)
     plt.title(r'Comparaison des formes d\'injection $Q(\gamma)$ pour resolution gauss_legendre', fontsize=13)
     plt.legend(fontsize=9)
-    plt.tight_layout()
+    #plt.tight_layout()
 
     plt.savefig('comparaison_injections.png', dpi=300)
     plt.show()
