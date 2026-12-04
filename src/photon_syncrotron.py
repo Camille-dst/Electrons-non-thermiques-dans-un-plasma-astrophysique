@@ -62,3 +62,12 @@ def j_v(nu, gamma, N, B, gamma_min, gamma_max):
         resultat[i] = np.trapezoid(N * F(x), g)
 
     return c2 * B * resultat
+
+def L_v(v,j_v):
+    """
+    Calcule la luminosité spectrale L_v à partir de l'émissivité j_v.
+    L_v = 4 * pi * R^2 * j_v
+    """
+    V = 4/3 * np.pi * R**3  # Volume de la sphère
+
+    return 4 * np.pi *V * j_v
