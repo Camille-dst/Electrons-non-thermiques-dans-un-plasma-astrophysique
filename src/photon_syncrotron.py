@@ -63,7 +63,7 @@ def j_v(nu, gamma, N, B, gamma_min, gamma_max):
 
     return c2 * B * resultat
 
-def L_v(v,j_v):
+def L_v(j_v, R):
     """
     Calcule la luminosité spectrale L_v à partir de l'émissivité j_v.
     L_v = 4 * pi * R^2 * j_v

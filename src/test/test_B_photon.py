@@ -3,6 +3,7 @@ import numpy as np
 from constant import gamma_c, sigma_t, gamma_min, gamma_max,h_planck, m_e, c, R, s, Q_0, K, T_ad
 from res_num_Euler_explicite import solve_euler_explicit
 from N_photons import n_photons_nu
+from photon_syncrotron import j_v, L_v
 
 '''
 test pour un grands nombres de valeurs de B comment evolue la represntation
@@ -27,15 +28,16 @@ if __name__ == "__main__":
     for K, gamma_c, B in zip(K_values, gamma_c_values, B_values):
         N = solve_euler_explicit(gamma,s,Q_0,gamma_min,gamma_max,K,T_ad,safety_factor=0.5,t_max_factor=5.0)
         N_photons_nu = n_photons_nu(nu, gamma, N, B, R, gamma_min, gamma_max, h_planck, c)
+        L_v_nu = L_v(j_v(nu, gamma, N, B, gamma_min, gamma_max), R)   # erg s^-1 cm^-3 Hz^-1 sr^-1
         plt.loglog(
             nu,
-            (nu**2) * N_photons_nu,
+            L_v_nu*N_photons_nu,
             label=rf"$B = {B}$",
             lw=2,
         )
 
-    plt.xlabel(r'$\gamma$')
-    plt.ylabel(r'$N(\gamma)*\gamma^2$')
+    plt.xlabel(r'$\nu$')
+    plt.ylabel(r'$L_\nu * \nu$')
     plt.title('Test de distribution de photons pour différentes valeurs de B')
     plt.legend()
     plt.tight_layout()
