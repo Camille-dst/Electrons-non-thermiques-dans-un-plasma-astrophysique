@@ -43,3 +43,4 @@ if __name__ == "__main__":
     plt.tight_layout()
     plt.savefig('Test de distribution de photons pour diff B_values.png', dpi=300)
     plt.show()
+    #
