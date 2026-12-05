@@ -83,7 +83,7 @@ def N_approx_stationnaire(gamma, s, gamma_c, K_norm):
     Paramètres
     ----------
     K_norm : float
-        Constante de normalisation
+        Constante de normalisation ( = Q0 * T_ad)
     """
     gamma = np.asarray(gamma, dtype=float)
     return K_norm * gamma**(-s) / (1.0 + gamma / gamma_c)
