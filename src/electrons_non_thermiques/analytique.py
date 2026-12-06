@@ -1,6 +1,6 @@
 import numpy as np
 
-from injections import injection
+from .injections import injection
 
 
 """Solution analytique de l'état stationnaire de N(γ).

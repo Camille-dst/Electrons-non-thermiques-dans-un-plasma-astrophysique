@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from constantes import sigma_t, m_e, c
+from .constantes import sigma_t, m_e, c
 
 
 @dataclass(frozen=True)
