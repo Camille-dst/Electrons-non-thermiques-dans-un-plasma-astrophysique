@@ -1,6 +1,6 @@
 
 import numpy as np
-from injections import injection
+from ..injections import injection
 
 '''
 Résolution de la ditribution d'électrons avec le terme de cooling 
