@@ -1,25 +1,32 @@
 
-
 import matplotlib.pyplot as plt
 import numpy as np
 
 
-
-from electrons_non_thermiques.analytique import (
-    approximation_stationnaire,
-    distribution_stationnaire,
-    distribution_stationnaire_coupure_exp,
+from src.electrons_non_thermiques.analytique import (
+    N_approx_stationnaire,
+    N_distribution_stationnaire,
+    N_distribution_stationnaire_coupure_exp,
 )
-from electrons_non_thermiques.parametres import ParametresPlasma
+from src.electrons_non_thermiques.parametres import ParametresPlasma
 from scripts.chemins import chemin_figure
+
+"""Figure 2 : comparaison des formes d'injection Q(γ) pour la solution stationnaire.
+ 
+Trois courbes tracer en N(γ)·γ² : loi de puissance pure, coupure exponentielle,
+approximation Éq. 2.28.
+
+
+Lancer depuis la racine du projet :  python3 -m scripts.fig02_comparaison_forme_injection
+"""
 
 p = ParametresPlasma()
 gamma = np.logspace(0, 7, 4000)
 
 if __name__ == "__main__":
-    N_pure = distribution_stationnaire(gamma, p.gamma_c, p.gamma_min, p.gamma_max, p.s, p.q0, p.k_sync)
-    N_exp = distribution_stationnaire_coupure_exp(gamma, p.gamma_c, p.gamma_min, p.gamma_max, p.s, p.q0, p.k_sync)
-    N_approx = approximation_stationnaire(gamma, p.s, p.gamma_c, norme=p.q0 * p.t_ech)
+    N_pure = N_distribution_stationnaire(gamma, p.gamma_c, p.gamma_min, p.gamma_max, p.s, p.Q0, p.K)
+    N_exp = N_distribution_stationnaire_coupure_exp(gamma, p.gamma_c, p.gamma_min, p.gamma_max, p.s, p.Q0, p.K)
+    N_approx = N_approx_stationnaire(gamma, p.s, p.gamma_c, K_norm=p.Q0 * p.T_ad)
 
     plt.figure(figsize=(9, 6))
     plt.loglog(gamma, N_pure * gamma**2, label=r'$N_{\text{stat}}$ (loi de puissance pure $Q \propto \gamma^{-s}$)', color='navy', lw=2)
@@ -37,5 +44,5 @@ if __name__ == "__main__":
     plt.title("Comparaison des formes d'injection $Q(\\gamma)$", fontsize=13)
     plt.legend(fontsize=9)
 
-    plt.savefig(chemin_figure('fig02_comparaison_formes_injection.png'), dpi=300)
+    plt.savefig(chemin_figure('fig02_comparaison_forme_injection.png'), dpi=300)
     plt.show()
