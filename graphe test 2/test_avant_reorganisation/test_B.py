@@ -3,6 +3,10 @@ import numpy as np
 from constant import sigma_t, m_e, c, gamma_min, gamma_max, Q_0, T_ad, s
 from res_num_Euler_explicite import solve_euler_explicit
 
+'''
+test pour un grands nombres de valeurs de B comment evolue la represntation 
+'''
+
 B_values = np.array([0.1,0.3,1,3.0])
 
 '''on redifinie les constantes qui ont un rapport avec B'''

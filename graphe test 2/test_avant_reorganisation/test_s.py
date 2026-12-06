@@ -58,6 +58,6 @@ if __name__ == "__main__":
     ax2.set_title('Zoom sur la zone de Pile-up ($s = 1.0$ en vedette)', fontsize=13)
     ax2.legend(fontsize=9, loc='upper right')
 
-    plt.tight_layout()
+
     plt.savefig('Test_modele_global_diff_s_et_zoom_pileup.png', dpi=300)
     plt.show()

@@ -34,11 +34,11 @@ class ParametresPlasma:
         return (4 * self.u_b * sigma_t) / (3 * m_e * c)
 
     @property
-    def t_ech(self) -> float:
-        """Temps d'échappement R/c [s] (ex-`T_ad`)."""
+    def T_ad(self) -> float:
+        """Temps d'échappement R/c (s) """
         return self.R / c
 
     @property
     def gamma_c(self) -> float:
-        """Facteur de Lorentz critique γ_c = 1 / (K · t_ad)."""
-        return 1.0 / (self.K * self.t_ad)
+        """Facteur de Lorentz critique γ_c = 1 / (K · T_ad)."""
+        return 1.0 / (self.K * self.T_ad)

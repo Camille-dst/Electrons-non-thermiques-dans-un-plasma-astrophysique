@@ -3,7 +3,6 @@ import matplotlib.pyplot as plt
 from constant import gamma_c, K, gamma_min, gamma_max, s, Q_0
 
 
-
 def N_approx(gamma, s, gamma_c, K):
     """
     Approximation analytique de la distribution d'électrons (Éq. 2.28 de ).
