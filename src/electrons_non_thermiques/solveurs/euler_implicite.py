@@ -15,7 +15,7 @@ Le schéma est inconditionnellement stable : pas de condition CFL dans ce cas.
 """
 
 
-def resoudre_euler_implicite(gamma, s, Q0, gamma_min, gamma_max, K, T_ad,
+def solve_euler_implicite(gamma, s, Q0, gamma_min, gamma_max, K, T_ad,
                              dt_relatif=0.05, facteur_t_max=5.0,
                              precision=1e-8, coupure_exp=False):
     
