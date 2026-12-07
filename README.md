@@ -8,7 +8,6 @@ Rapport complet : [docs/rapport.pdf](docs/rapport.pdf)
 Ce projet vise à résoudre numériquement l'équation d'évolution de la distribution en énergie $N(\gamma, t)$ d'électrons relativistes dans un plasma astrophysique soumis à un refroidissement synchrotron et un échappement depuis zone d'émission.
 
 
-> Projet universitaire. Les paramètres et l'API peuvent évoluer.
 
 ## Équation résolue
 $$\frac{\partial N(\gamma, t)}{\partial t} = - \frac{\partial}{\partial \gamma} \left[ \dot{\gamma}_{\text{cool}} N(\gamma, t) \right] + Q(\gamma) - \frac{N(\gamma, t)}{t_{\text{esc}}}$$
@@ -17,7 +16,7 @@ Sous l'hypothèse $u_{\text{soft}} = 0$, le terme de refroidissement est  donc s
 $$\dot{\gamma}_{\text{cool}} = - \beta \gamma^2 = - \frac{4}{3} \frac{\sigma_T c}{m_e c^2} u_B \gamma^2$$
 
 
-- `k = 4 σ_T u_B / (3 m_e c)` : coefficient de pertes synchrotron (`γ̇ = −k γ²`)
+- `K = 4 σ_T u_B / (3 m_e c)` : coefficient de pertes synchrotron (`γ̇ = −k γ²`)
 - `Q(γ) = Q₀ γ^−s` pour `γ_min ≤ γ ≤ γ_max` : injection
 - `T_ad = R / c` : temps d'échappement
 - `γ_c = 1 / (k T_ad)` : facteur de Lorentz critique (cassure du spectre)
@@ -39,18 +38,16 @@ N(γ) = 1/(kγ²) ∫_γ^γmax Q(γ') exp[−γ_c(1/γ − 1/γ')] dγ'
 
     pip install -r requirements.txt
 
-Dépendances : `numpy`, `scipy`, `matplotlib`, `pytest`.
+Dépendances : `numpy`, `scipy`, `matplotlib`.
 
 ## Démarrage rapide
 
     # Convergence vers l'état stationnaire
     python -m scripts.fig06_convergence_etat_stationnaire
 
-    # Tests automatiques
-    pytest
 
     from electrons_non_thermiques.parametres import ParametresPlasma
-    from electrons_non_thermiques.solveurs.euler_implicite import resoudre_euler_implicite
+    from electrons_non_thermiques.solveurs.euler_implicite import solve_euler_implicite
     import numpy as np
 
     p = ParametresPlasma(B=1.0, R=1e16, s=2.0)
@@ -91,7 +88,6 @@ electrons-non-thermiques/
 │       ├── synchrotron.py       # fonction F(x), émissivité
 │       └── photons.py           # n_ν(ν), n(ε)
 ├── scripts/                     # un script = une figure du rapport
-├── tests/                       # tests pytest
 ├── notebooks/
 └── figures/
 
@@ -106,13 +102,8 @@ electrons-non-thermiques/
 
 ## Résultats principaux
 
-(2-3 figures clés avec une phrase d'interprétation chacune)
+figures clés avec une phrase d'interprétation chacune)
 
-## Validation
-
-- Comparaison numérique / analytique (erreur relative < 5 %)
-- Respect de la condition CFL (schéma explicite)
-- Conservation du nombre de particules
 
 ## Limites et pistes
 
