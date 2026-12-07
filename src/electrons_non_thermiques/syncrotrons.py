@@ -2,7 +2,7 @@
 import numpy as np
 from scipy.integrate import quad
 from scipy.special import gamma as fonction_gamma, kve
-from constantes import e, c, m_e
+from .constantes import e, c, m_e
 
 """Rayonnement synchrotron d'une distribution d'électrons N(γ).
 
@@ -56,38 +56,8 @@ def F(x):
     return resultat
 
 
-# --- Version rapide : F(x) tabulée une fois, puis interpolée ---------------
-_X_MIN, _X_MAX = _X_ASYMPTOTIQUE, 700.0
-_table = {}
 
-
-def construire_table():
-    x_tab = np.logspace(np.log10(_X_MIN), np.log10(_X_MAX), 2000)
-    _table["log_x"] = np.log(x_tab)
-    _table["log_F"] = np.log(F(x_tab))
-
-
-def F_rapide(x):
-    """F(x) par interpolation log-log d'une table (calculée au premier appel).
-
-    Beaucoup plus rapide que F.
-    Pour x < 1e-5 : F ≈ 2.15 · x^(1/3) ; pour x > 700 : F = 0 (exp(-x) < 1e-300).
-    """
-    if not _table:
-        construire_table()
-    x = np.asarray(x, dtype=float)
-    resultat = np.zeros_like(x)
-
-    petit = (x > 0) & (x < _X_MIN)
-    resultat[petit] = COEFF_PETIT_X * x[petit]**(1 / 3)
-
-    milieu = (x >= _X_MIN) & (x <= _X_MAX)
-    resultat[milieu] = np.exp(np.interp(np.log(x[milieu]),
-                                        _table["log_x"], _table["log_F"]))
-    return resultat
-
-
-def j_v(nu, gamma, N, B, gamma_min, gamma_max, rapide=True):
+def j_v(nu, gamma, N, B, gamma_min, gamma_max):
     """Émissivité synchrotron j_ν (erg/s/cm³/Hz/sr). 
 
         j_ν = c2 · B · ∫ N(γ) · F(ν / (c1 · B · γ²)) dγ
@@ -106,7 +76,6 @@ def j_v(nu, gamma, N, B, gamma_min, gamma_max, rapide=True):
         True : F(x) interpolée (recommandé)
         False : F(x) exacte (plus lent).
     """
-    F = F_rapide if rapide else F
     gamma = np.asarray(gamma, dtype=float)
     N = np.asarray(N, dtype=float)
 

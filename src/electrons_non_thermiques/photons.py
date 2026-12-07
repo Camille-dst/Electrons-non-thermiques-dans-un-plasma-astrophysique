@@ -1,10 +1,9 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from constantes import (
-    gamma_c, B, gamma_min, gamma_max,
-    h_planck, m_e, c, R, s, Q_0, K
+from .constantes import (
+    h_planck, m_e, c, 
 )
-from syncrotrons import j_v
+from .syncrotrons import j_v
 
 
 def n_photons_nu(nu, gamma, N, B, R, gamma_min, gamma_max, h_planck, c):
