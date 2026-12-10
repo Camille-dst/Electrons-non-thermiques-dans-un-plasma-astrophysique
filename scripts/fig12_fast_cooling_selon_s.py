@@ -1,4 +1,3 @@
-
 from dataclasses import replace
 
 import matplotlib.pyplot as plt
@@ -44,14 +43,14 @@ def tracer_pentes_selon_s(gamma, p_defaut, s_values=(1.5, 2.0, 2.5)):
         ajustements = ajuster_segments_loglog(gamma, y_num, p.gamma_c, p.gamma_min, p.gamma_max)
 
         print(f"--- Valeur de s = {s_val} ---")
-        for seg_idx, (nom, x_fit, y_fit, pente, _) in enumerate(ajustements):
-            print(f"  [{nom}] : pente = {pente:.3f}")
+        for seg_idx, (nom, x_fit, y_fit, pente, _, err_pente, _) in enumerate(ajustements):
+            print(f"  [{nom}] : pente = {pente:.3f} +/- {err_pente:.3f}")
             plt.loglog(x_fit, y_fit, color=c_pente, lw=1.8, ls='--')
 
             # Valeur de la pente au milieu du segment
             mid_idx = len(x_fit) // 2
             facteur_y = 1.6 * (1.8 ** idx_s) if seg_idx == 0 else 1.5 * (1.7 ** idx_s)
-            plt.text(x_fit[mid_idx], y_fit[mid_idx] * facteur_y, rf'$s={s_val}: \gamma^{{{pente:.2f}}}$',
+            plt.text(x_fit[mid_idx], y_fit[mid_idx] * facteur_y, rf'$s={s_val}: \gamma^{{{pente:.2f} \pm {err_pente:.2f}}}$',
                      color=c_courbe, fontsize=9, ha='center', va='bottom', fontweight='bold')
 
     plt.xlabel(r'Facteur de Lorentz $\gamma$', fontsize=12)

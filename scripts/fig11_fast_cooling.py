@@ -1,4 +1,3 @@
-
 from dataclasses import replace
 
 import matplotlib.pyplot as plt
@@ -35,8 +34,8 @@ if __name__ == "__main__":
     y_theo = N_theo * gamma**2
 
     ajustements = ajuster_segments_loglog(gamma, y_num, p.gamma_c, p.gamma_min, p.gamma_max)
-    for nom, _, _, pente, _ in ajustements:
-        print(f"Ajustement [{nom}] : pente = {pente:.3f}")
+    for nom, _, _, pente, _, err_pente, _ in ajustements:
+        print(f"Ajustement [{nom}] : pente = {pente:.3f} +/- {err_pente:.3f}")
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6))
 
@@ -56,13 +55,13 @@ if __name__ == "__main__":
     ax2.loglog(gamma, y_num, color='purple', lw=2)
 
     couleurs_fit = ['tab:orange', 'tab:cyan']
-    for idx, (nom, x_fit, y_fit, pente, _) in enumerate(ajustements):
+    for idx, (nom, x_fit, y_fit, pente, _, err_pente, _) in enumerate(ajustements):
         c_fit = couleurs_fit[idx % len(couleurs_fit)]
         ax2.loglog(x_fit, y_fit, color=c_fit, lw=2.2, ls='--')
 
         # Milieu géométrique du segment pour placer l'annotation de pente
         mid_idx = len(x_fit) // 2
-        ax2.text(x_fit[mid_idx], y_fit[mid_idx] * 1.8, rf'$\propto \gamma^{{{pente:.2f}}}$',
+        ax2.text(x_fit[mid_idx], y_fit[mid_idx] * 1.8, rf'$\propto \gamma^{{{pente:.2f} \pm {err_pente:.2f}}}$',
                  color=c_fit, fontsize=10, ha='center', va='bottom', fontweight='bold')
 
     ax2.set_xlabel(r'Facteur de Lorentz $\gamma$', fontsize=12)

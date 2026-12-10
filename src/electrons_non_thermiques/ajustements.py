@@ -1,4 +1,3 @@
-
 import numpy as np
 
 """
@@ -13,7 +12,7 @@ def ajuster_segments_loglog(gamma, y_vals, gamma_c, gamma_min, gamma_max):
 
     Retour
     ------
-    liste de tuples (nom, x_fit, y_fit, pente, ordonnee_origine)
+    liste de tuples (nom, x_fit, y_fit, pente, ordonnee_origine, err_pente, err_ordonnee_origine)
     """
     intervalles = [
         ("gamma_c -> gamma_min", gamma_c * 1.2, gamma_min * 0.8),
@@ -28,10 +27,12 @@ def ajuster_segments_loglog(gamma, y_vals, gamma_c, gamma_min, gamma_max):
         if g_sup > g_inf:
             masque = ((gamma >= g_inf) & (gamma <= g_sup)
                       & np.isfinite(y_vals) & (y_vals > 0))
-            if np.sum(masque) >= 3:
-                m, b = np.polyfit(log_x[masque], log_y[masque], 1)
+            n = np.sum(masque)
+            if n >= 3:
+                (m, b), cov = np.polyfit(log_x[masque], log_y[masque], 1, cov=True)
+                err_m, err_b = np.sqrt(np.diag(cov))
                 x_fit = np.geomspace(g_inf, g_sup, 100)
                 y_fit = 10 ** (m * np.log10(x_fit) + b)
-                ajustements.append((nom, x_fit, y_fit, m, b))
+                ajustements.append((nom, x_fit, y_fit, m, b, err_m, err_b))
 
     return ajustements
