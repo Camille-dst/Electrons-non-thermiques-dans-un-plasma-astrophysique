@@ -116,4 +116,4 @@ Pas d'auto-absorption synchrotron, pas de Compton inverse, milieu homogène, éc
 2. **S. Inoue & F. Takahara (1996)**, *ApJ 463, 555*.  
    [PDF ADS Harvard](https://articles.adsabs.harvard.edu/pdf/1996ApJ...463..555I)
 3. **Sari, Re'em. Piran, Tsvi.Narayan (1998)**, *
-    [Article arXiv] (arXiv:astro-ph/9712005 )
+    [arXiv:astro-ph/9712005 )](https://iopscience.iop.org/article/10.1086/311269/pdf)
