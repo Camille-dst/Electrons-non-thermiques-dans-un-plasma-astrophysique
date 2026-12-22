@@ -31,7 +31,7 @@ if __name__ == "__main__":
     plt.figure(figsize=(9, 6))
     plt.loglog(gamma, N_pure * gamma**2, label=r'$N_{\text{stat}}$ (loi de puissance pure $Q \propto \gamma^{-s}$)', color='navy', lw=2)
     plt.loglog(gamma, N_exp * gamma**2, label=r'$N_{\text{stat}}$ (coupure exp $Q \propto \gamma^{-s} e^{-\gamma/\gamma_{\max}}$)', color='black', lw=2, ls='--')
-    plt.loglog(gamma, N_approx * gamma**2, label='Approximation Éq. 2.28', color='violet', linestyle=':')
+    plt.loglog(gamma, N_approx * gamma**2, label='Approximation', color='violet', linestyle=':')
 
     # Repères visuels
     plt.axvline(p.gamma_min, color='gray', linestyle=':', label=rf'$\gamma_{{\min}} = {p.gamma_min}$')

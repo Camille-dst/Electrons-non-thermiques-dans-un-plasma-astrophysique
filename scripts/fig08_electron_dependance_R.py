@@ -17,7 +17,7 @@ Lancer depuis la racine du projet :  python3 -m scripts.fig08_electron_dependanc
 
 p_defaut = ParametresPlasma()
 R_values = np.array([1e14, 1e15, 1e16, 1e17])   # (cm)
-gamma = np.logspace(0, 7, 400)
+gamma = np.logspace(0, 7, 4000)
 
 if __name__ == "__main__":
     for R in R_values:
@@ -27,13 +27,13 @@ if __name__ == "__main__":
             safety_factor=0.5, facteur_t_max=5.0, test_CFL=False
         )
         print("le temps d'échappement est :", p.T_ad, "s")
-        plt.loglog(gamma, N * gamma**2, label=f'Numérique (R = {R:.0e} cm)', lw=2)
+        plt.loglog(gamma, N * gamma**2, label=f'R = {R:.0e} cm)', lw=2)
         #plt.axvline(p.gamma_c, linestyle='--', label=rf'$\gamma_c = {p.gamma_c:.2e}$')
 
     plt.ylim(10e-5, 10e9)
     plt.xlabel(r'$\gamma$')
     plt.ylabel(r'$N(\gamma) \cdot \gamma^2$')
-    plt.title('Test du modèle pour différentes valeurs de R')
+    plt.title('Test euler explicite pour différentes valeurs de R')
     plt.legend()
     plt.tight_layout()
     plt.savefig(chemin_figure('fig08_dependance_R.png'), dpi=300)

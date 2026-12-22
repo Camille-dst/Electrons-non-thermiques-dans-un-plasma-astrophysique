@@ -19,7 +19,7 @@ Lancer depuis la racine du projet :  python3 -m scripts.fig06_convergence_etat_s
 
 
 p = ParametresPlasma()
-gamma = np.logspace(0, 7, 500)
+gamma = np.logspace(0, 7, 4000)
 
 
 def calculer_snapshots(p, gamma):

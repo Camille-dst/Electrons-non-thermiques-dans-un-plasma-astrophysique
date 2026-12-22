@@ -2,7 +2,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src.electrons_non_thermiques.analytique import N_distribution_stationnaire_coupure_exp
+from src.electrons_non_thermiques.analytique import N_distribution_stationnaire
 from src.electrons_non_thermiques.parametres import ParametresPlasma
 from src.electrons_non_thermiques.solveurs.euler_explicite import solve_euler_explicite
 from scripts.chemins import chemin_figure
@@ -16,14 +16,14 @@ Lancer depuis la racine du projet :  python3 -m scripts.fig04_euler_explicite_vs
 """
 
 p = ParametresPlasma()
-gamma = np.logspace(0, 7, 400)
+gamma = np.logspace(0, 7, 4000)
 
 if __name__ == "__main__":
     N = solve_euler_explicite(
         gamma, p.s, p.Q0, p.gamma_min, p.gamma_max, p.K, p.T_ad,
-        safety_factor=0.5, facteur_t_max=5.0, coupure_exp=True
+        safety_factor=0.5, facteur_t_max=5.0, coupure_exp=False
     )
-    N_theo = N_distribution_stationnaire_coupure_exp(
+    N_theo = N_distribution_stationnaire(
         gamma, p.gamma_c, p.gamma_min, p.gamma_max, p.s, p.Q0, p.K
     )
 

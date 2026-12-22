@@ -56,7 +56,8 @@ def solve_euler_implicite(gamma, s, Q0, gamma_min, gamma_max, K, T_ad,
     t_max = facteur_t_max * T_ad
 
     # Construction de la matrice A (constante car dt fixe), stockée en format
-    # bandes pour scipy.linalg.solve_banded a la place de linalg.solve :
+    # bandes pour scipy.linalg.solve_banded a la place de linalg.solve car matrice 
+    # bidiagonale supérieure donc on épargne des calculs inutiles.:
     #   ab[1, i]   = A[i, i]       (diagonale)
     #   ab[0, i+1] = A[i, i+1]     (sur-diagonale)
     #O(n)
