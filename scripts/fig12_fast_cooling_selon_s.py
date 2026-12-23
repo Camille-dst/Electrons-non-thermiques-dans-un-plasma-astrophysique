@@ -58,6 +58,7 @@ def tracer_pentes_selon_s(gamma, p_defaut, s_values=(1.5, 2.0, 2.5)):
     plt.title(r'Évolution des pentes selon $s$ en régime de fast cooling ($\gamma_c < \gamma_{\min}$)', fontsize=13)
     plt.legend(fontsize=10, loc='upper left')
     plt.tight_layout()
+    plt.xlim(1e2, 5*1e7)
     plt.savefig(chemin_figure('fig12_refroidissement_rapide_pentes_selon_s.png'), dpi=300)
     plt.show()
 

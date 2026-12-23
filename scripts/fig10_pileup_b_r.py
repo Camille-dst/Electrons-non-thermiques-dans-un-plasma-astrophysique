@@ -37,10 +37,10 @@ def tracer_B_et_R_pileup(gamma, p_defaut, facteurs_B, facteurs_R):
             gamma, p.s, p.Q0, p.gamma_min, p.gamma_max, p.K, p.T_ad,
             safety_factor=0.5, facteur_t_max=5.0, test_CFL=False
         )
-        ax1.loglog(gamma, N_B * gamma**2, label=rf'$B / B_0 = {fB}$', lw=2)
+        ax1.loglog(gamma, N_B * gamma**2, label=rf'$B = {fB}$', lw=2)
 
     ax1.axvline(p_defaut.gamma_min, color='gray', linestyle=':', label=rf'$\gamma_{{\min}} = {p_defaut.gamma_min}$')
-    ax1.axvline(p_defaut.gamma_c, color='red', linestyle='--', label=rf'$\gamma_{{c,0}} = {p_defaut.gamma_c:.1f}$')
+    ax1.axvline(p_defaut.gamma_c, color='red', linestyle='--', label=rf'$\gamma_{{c}} = {p_defaut.gamma_c:.1f}$')
     ax1.set_ylim(1e5, 1e12)
     ax1.set_xlabel(r'Facteur de Lorentz $\gamma$', fontsize=12)
     ax1.set_ylabel(r'$N(\gamma) \cdot \gamma^2$ [u.a.]', fontsize=12)
@@ -54,7 +54,7 @@ def tracer_B_et_R_pileup(gamma, p_defaut, facteurs_B, facteurs_R):
             gamma, p.s, p.Q0, p.gamma_min, p.gamma_max, p.K, p.T_ad,
             safety_factor=0.5, facteur_t_max=5.0, test_CFL=False
         )
-        ax2.loglog(gamma, N_R * gamma**2, label=rf'$R / R_0 = {fR}$', lw=2)
+        ax2.loglog(gamma, N_R * gamma**2, label=rf'$R = {fR}$', lw=2)
 
     ax2.axvline(p_defaut.gamma_min, color='gray', linestyle=':', label=rf'$\gamma_{{\min}} = {p_defaut.gamma_min}$')
     ax2.axvline(p_defaut.gamma_c, color='red', linestyle='--', label=rf'$\gamma_{{c,0}} = {p_defaut.gamma_c:.1f}$')
