@@ -39,7 +39,7 @@ if __name__ == "__main__":
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6))
 
-    # --- Gauche : tracé total  ---
+    # Gauche : tracé total  
     ax1.set_ylim(10e-5, 10e9)
     ax1.loglog(gamma, y_num, label=rf'Numérique ($\gamma_c = {p.gamma_c:.1f} < \gamma_{{\min}}$)', color='purple', lw=2)
     ax1.loglog(gamma, y_theo, label='Analytique (Théorie)', color='pink', ls=':', lw=2)
@@ -50,7 +50,7 @@ if __name__ == "__main__":
     ax1.set_title(r'Test du régime de refroidissement rapide ($\gamma_c < \gamma_{\min}$)', fontsize=13)
     ax1.legend(fontsize=10)
 
-    # --- Droite : ---
+    # Droite : tracé avec ajustements log-log
     ax2.set_ylim(10e-5, 10e9)
     ax2.loglog(gamma, y_num, color='purple', lw=2)
 
@@ -59,7 +59,7 @@ if __name__ == "__main__":
         c_fit = couleurs_fit[idx % len(couleurs_fit)]
         ax2.loglog(x_fit, y_fit, color=c_fit, lw=2.2, ls='--')
 
-        # Milieu géométrique du segment pour placer l'annotation de pente
+        # Milieu géométrique du segment 
         mid_idx = len(x_fit) // 2
         ax2.text(x_fit[mid_idx], y_fit[mid_idx] * 1.8, rf'$\propto \gamma^{{{pente:.2f} \pm {err_pente:.2f}}}$',
                  color=c_fit, fontsize=10, ha='center', va='bottom', fontweight='bold')

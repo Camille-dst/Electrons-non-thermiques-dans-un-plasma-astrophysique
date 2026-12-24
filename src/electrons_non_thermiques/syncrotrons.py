@@ -13,16 +13,11 @@ d'Inoue & Takahara (1996).
 
 
 
-
 c1 = 3 * e / (4 * np.pi * m_e * c)
 c2 = (np.sqrt(3) * e**3) / (4 * np.pi * m_e * c**2)
 c3 = (np.sqrt(3) * e**3) / (8 * np.pi * m_e**2 * c**2)   # (auto-absorption)
 
 
-# Comportement asymptotique aux petits x : F(x) ≈ COEFF_PETIT_X · x^(1/3).
-# (`quad` devient instable pour x < 1e-5 car K_{5/3}(u) diverge en u → 0.)
-COEFF_PETIT_X = 4 * np.pi / (np.sqrt(3) * fonction_gamma(1 / 3)) / 2**(1 / 3)
-_X_ASYMPTOTIQUE = 1e-5
 
 
 def F(x):

@@ -8,7 +8,7 @@ from src.electrons_non_thermiques.analytique import N_distribution_stationnaire
 from src.electrons_non_thermiques.parametres import ParametresPlasma
 from src.electrons_non_thermiques.solveurs.euler_explicite import solve_euler_explicite
 
-"""Figure 19 : injection compacte avant, autour et après gamma_c + zoom sur l'injection.
+"""Figure 19 : injection compacte avant, autour et après gamma_c 
 
 Lancer depuis la racine du projet : python3 -m scripts.fig19_injections_compacts_comparaison
 """

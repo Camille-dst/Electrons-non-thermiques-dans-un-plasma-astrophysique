@@ -31,7 +31,7 @@ if __name__ == "__main__":
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))
 
-    # 1er graphique : toutes les valeurs de s
+    # 1 graphique : toutes les valeurs de s
     for s_val in s_values:
         ax1.loglog(gamma, resultats[s_val] * gamma**2, label=f'$s = {s_val}$', lw=2)
 
@@ -43,10 +43,11 @@ if __name__ == "__main__":
     ax1.set_title('Test euler explicite pour différentes valeurs de $s$', fontsize=13)
     ax1.legend(fontsize=9, loc='lower right')
 
-    # 2nd graphique : zoom ciblé sur la zone du pile-up
+    # 2 graphique : zoom ciblé sur la zone du pile-up
     for s_val in s_values:
         alpha_val = 1.0 if s_val == 1.0 else 0.4
         lw_val = 2.5 if s_val == 1.0 else 1.5
+        #lw_val = epaisseur du trait alpha_val = transparence du trait
         ax2.loglog(gamma, resultats[s_val] * gamma**2, label=f'$s = {s_val}$', lw=lw_val, alpha=alpha_val)
 
     ax2.axvline(p_defaut.gamma_min, color='gray', linestyle=':', label=rf'$\gamma_{{\min}} = {p_defaut.gamma_min}$')

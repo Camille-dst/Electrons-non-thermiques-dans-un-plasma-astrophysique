@@ -17,16 +17,13 @@ p = ParametresPlasma()
 
 # Grilles d'électrons et de photons
 gamma = np.logspace(0, 7, 4000)
-nu = np.logspace(8, 20, 300)                 # fréquences (Hz) (de la radio aux rayons X mous)
-epsilon = (h_planck * nu) / (m_e * c**2)     # énergie adimensionnée ε = h·ν / (m_e c²)
+nu = np.logspace(8, 20, 300)                 # fréquences (Hz)
 
 if __name__ == "__main__":
     N = N_distribution_stationnaire(gamma, p.gamma_c, p.gamma_min, p.gamma_max, p.s, p.Q0, p.K)
 
     N_photons_nu = n_photons_nu(nu, gamma, N, p.B, p.R, p.gamma_min, p.gamma_max, h_planck, c)
-    # exprimé en fonction de ε 
-    #N_photons_epsilon = n_photons_epsilon(epsilon, gamma, N, p.B, p.R, p.gamma_min, p.gamma_max, h_planck, m_e,c)
-
+    
     plt.figure(figsize=(9, 6))
     # ν² n_ν est proportionnel à la densité d'énergie spectrale ν·u_ν 
     plt.loglog(nu, (nu**2) * N_photons_nu, label=r"$\nu^2 n_\nu(\nu)$ (synchrotron, $Q \propto \gamma^{-s}$)",

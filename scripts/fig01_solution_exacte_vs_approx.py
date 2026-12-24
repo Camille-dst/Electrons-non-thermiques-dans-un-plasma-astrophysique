@@ -38,7 +38,7 @@ if __name__ == "__main__":
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(17, 6), sharey=True)
 
-    # --- gauche : loi de puissance pure ---
+    #  gauche : loi de puissance pure 
     ax1.loglog(gamma, N_pure, label=r'$N_{\text{stat}}(\gamma)$ (intégrale exacte)', color='navy', lw=2)
     ax1.loglog(gamma, N_approx, label=r'Approximation Éq. 2.28 ($N \propto \gamma^{-s} (1 + \gamma/\gamma_c)^{-1}$)', color='violet', linestyle='--')
     reperes(ax1)
@@ -48,7 +48,7 @@ if __name__ == "__main__":
     ax1.set_title('Solution stationnaire exacte ', fontsize=13)
     ax1.legend(fontsize=9)
 
-    # --- droite : coupure exponentielle ---
+    # droite : coupure exponentielle 
     ax2.loglog(gamma, N_exp, label=r'$N_{\text{stat}}(\gamma)$ (coupure exponentielle)', color='black', lw=2)
     ax2.loglog(gamma, N_approx, label=r'Approximation Éq. 2.28 ($N \propto \gamma^{-s} (1 + \gamma/\gamma_c)^{-1}$)', color='violet', linestyle='--')
     reperes(ax2)

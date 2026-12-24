@@ -13,7 +13,7 @@ Lancer depuis la racine du projet :  python3 -m scripts.fig05_euler_implicite_vs
 """
 
 p = ParametresPlasma()
-gamma = np.logspace(0, 7, 400)
+gamma = np.logspace(0, 7, 4000)
 
 if __name__ == "__main__":
     N = solve_euler_implicite(

@@ -22,7 +22,7 @@ p = ParametresPlasma()
 gamma = np.logspace(0, 7, 4000)
 
 
-def calculer_snapshots(p, gamma):
+def calculer_temps(p, gamma):
     """Calcule N(γ) à plusieurs instants (de 0.05 à 5 * T_ad, espacés en log).
 
     Chaque snapshot repart de N = 0 et simule jusqu'à l'instant voulu.
@@ -32,7 +32,7 @@ def calculer_snapshots(p, gamma):
     print("Temps de snapshots choisis automatiquement :", [f"{t:.1e}" for t in temps_snapshots])
 
     snapshots = {0.0: np.zeros(len(gamma))}
-    print("Génération des snapshots par appels successifs...")
+    print("Génération snapshots en appels successifs...")
 
     for t in temps_snapshots[1:]:
         snapshots[t] = solve_euler_implicite(
@@ -45,12 +45,12 @@ def calculer_snapshots(p, gamma):
 
 
 if __name__ == "__main__":
-    snapshots, temps_snapshots = calculer_snapshots(p, gamma)
+    snapshots, temps_snapshots = calculer_temps(p, gamma)
     N_theo = N_distribution_stationnaire(gamma, p.gamma_c, p.gamma_min, p.gamma_max, p.s, p.Q0, p.K)
 
     plt.figure(figsize=(10, 6))
 
-    # Dégradé de couleurs du clair (début) au foncé (équilibre)
+
     couleurs = plt.cm.viridis(np.linspace(0.2, 1.0, len(temps_snapshots)))
 
     for idx, (t_snap, N_t) in enumerate(snapshots.items()):

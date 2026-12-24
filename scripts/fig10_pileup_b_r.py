@@ -30,7 +30,7 @@ def tracer_B_et_R_pileup(gamma, p_defaut, facteurs_B, facteurs_R):
     """Effet d'une variation de B et de R à s = 1.0 sur N(γ)·γ²."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))
 
-    # Gauche : variation de B (impact sur le refroidissement)
+    #Gauche : variation de B (impact sur le refroidissement)
     for fB in facteurs_B:
         p = replace(p_defaut, B=p_defaut.B * fB)
         N_B = solve_euler_explicite(
@@ -47,7 +47,7 @@ def tracer_B_et_R_pileup(gamma, p_defaut, facteurs_B, facteurs_R):
     ax1.set_title(rf'Influence de $B$ sur le pile-up ($s = {p_defaut.s}$)', fontsize=13)
     ax1.legend(fontsize=9, loc='upper right')
 
-    # Droite: variation de R (impact sur l'échappement)
+    #Droite: variation de R (impact sur l'échappement)
     for fR in facteurs_R:
         p = replace(p_defaut, R=p_defaut.R * fR)
         N_R = solve_euler_explicite(
