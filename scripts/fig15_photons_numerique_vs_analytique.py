@@ -20,7 +20,7 @@ Lancer depuis la racine du projet :  python3 -m scripts.fig15_photons_numerique_
 p = ParametresPlasma()
 
 # Grilles de résolution
-gamma = np.logspace(0, 7, 400)
+gamma = np.logspace(0, 7, 4000)
 nu = np.logspace(8, 20, 300)
 
 if __name__ == "__main__":

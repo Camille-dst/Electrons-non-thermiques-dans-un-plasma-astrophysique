@@ -10,7 +10,7 @@ from src.electrons_non_thermiques.solveurs.euler_implicite import solve_euler_im
 """Comparaison des schémas d'Euler explicite et implicite avec la solution stationnaire.
 
 Lancer depuis la racine du projet :
-    python3 -m scripts.fig_comparaison_euler_explicite_implicite
+    python3 -m scripts.fig20_comparaison_euler_explicite_implicite
 """
 
 p = ParametresPlasma()

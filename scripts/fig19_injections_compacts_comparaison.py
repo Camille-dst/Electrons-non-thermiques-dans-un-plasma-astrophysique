@@ -6,7 +6,7 @@ import numpy as np
 from scripts.chemins import chemin_figure
 from src.electrons_non_thermiques.analytique import N_distribution_stationnaire
 from src.electrons_non_thermiques.parametres import ParametresPlasma
-from src.electrons_non_thermiques.solveurs.euler_implicite import solve_euler_implicite
+from src.electrons_non_thermiques.solveurs.euler_explicite import solve_euler_explicite
 
 """Figure 19 : injection compacte avant, autour et après gamma_c + zoom sur l'injection.
 
@@ -14,23 +14,23 @@ Lancer depuis la racine du projet : python3 -m scripts.fig19_injections_compacts
 """
 
 base = ParametresPlasma()
-gamma = np.logspace(0, 7, 1000)
+gamma = np.logspace(0, 7, 4000)
 
 # gamma_c vaut 2.32e3.
 # On choisit une injection avant gamma_c, une autour de gamma_c, et une après gamma_c.
 cas_injections = [
     (
-        r"Avant $\gamma_c$ ($\gamma_{\mathrm{inj}} < \gamma_c$)",
+        r"Avant $\gamma_c$ ($\gamma < \gamma_c$)",
         replace(base, gamma_min=2.0e1, gamma_max=2.2e1),
         "tab:blue",
     ),
     (
-        r"Autour de $\gamma_c$ ($\gamma_{\mathrm{inj}} \approx \gamma_c$)",
+        r"Autour de $\gamma_c$ ($\gamma\approx \gamma_c$)",
         replace(base, gamma_min=2.0e3, gamma_max=2.2e3),
         "purple",
     ),
     (
-        r"Après $\gamma_c$ ($\gamma_{\mathrm{inj}} > \gamma_c$)",
+        r"Après $\gamma_c$ ($\gamma > \gamma_c$)",
         replace(base, gamma_min=2.0e5, gamma_max=2.2e5),
         "tab:green",
     ),
@@ -45,7 +45,7 @@ if __name__ == "__main__":
             f"gamma_max = {p.gamma_max:.2e}, gamma_c = {p.gamma_c:.2e}"
         )
 
-        N = solve_euler_implicite(
+        N = solve_euler_explicite(
             gamma,
             p.s,
             p.Q0,
@@ -53,18 +53,20 @@ if __name__ == "__main__":
             p.gamma_max,
             p.K,
             p.T_ad,
-            dt_relatif=0.05,
+            safety_factor=0.5,
             facteur_t_max=5.0,
+            cooling=True,
+            coupure_exp=False,
+            test_CFL=False,
         )
         N_theo = N_distribution_stationnaire(
             gamma, p.gamma_c, p.gamma_min, p.gamma_max, p.s, p.Q0, p.K
         )
 
-        # Panneau gauche : spectre global N(gamma) * gamma^2
         plt.loglog(
             gamma,
             N * gamma**2,
-            label=rf"{nom} : $[{p.gamma_min:.0e}, {p.gamma_max:.0e}]$",
+            label=rf"{nom} : $[{p.gamma_min:.1e}, {p.gamma_max:.1e}]$",
             color=couleur,
             lw=2,
         )
@@ -78,8 +80,8 @@ if __name__ == "__main__":
         )
 
 
-        plt.axvline(p.gamma_min, color=couleur, ls=":", alpha=0.6)
-        plt.axvline(p.gamma_max, color=couleur, ls=":", alpha=0.6)
+       # plt.axvline(p.gamma_min, color=couleur, ls=":", alpha=0.6)
+       # plt.axvline(p.gamma_max, color=couleur, ls=":", alpha=0.6)
 
     # Repère vertical de gamma_c
     gc_ref = base.gamma_c

@@ -54,10 +54,10 @@ if __name__ == "__main__":
     couleurs = plt.cm.viridis(np.linspace(0.2, 1.0, len(temps_snapshots)))
 
     for idx, (t_snap, N_t) in enumerate(snapshots.items()):
-        plt.loglog(gamma, N_t * gamma**2, label=rf'Numérique ($t = {t_snap / p.T_ad:.2f}\ t_{{\mathrm{{ad}}}}$)',
+        plt.loglog(gamma, N_t * gamma**2, label=rf'$t = {t_snap / p.T_ad:.2f}\ t_{{\mathrm{{ad}}}}$',
                    color=couleurs[idx], lw=2)
 
-    plt.loglog(gamma, N_theo * gamma**2, label='Analytique (Stationnaire)', color='red', ls='--', lw=2)
+    plt.loglog(gamma, N_theo * gamma**2, label='Analytique', color='red', ls='--', lw=2)
 
     plt.axvline(p.gamma_min, color='gray', linestyle=':', label=rf'$\gamma_{{\min}} = {p.gamma_min}$')
     plt.axvline(p.gamma_c, color='orange', linestyle=':', label=rf'$\gamma_c = {p.gamma_c:.2f}$')
