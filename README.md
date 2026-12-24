@@ -77,7 +77,7 @@ electrons-non-thermiques/
 │   └── rapport.pdf
 ├── src/
 │   └── electrons_non_thermiques/
-│       ├── __init__.py
+│       ├── ajustements.py       # ajustements linéaires loglog
 │       ├── constantes.py        # constantes physiques (unités CGS)
 │       ├── parametres.py        # classe ParametresPlasma (B, R, s, ...)
 │       ├── injection.py         # Q(γ) : loi de puissance + coupure exponentielle
@@ -87,7 +87,7 @@ electrons-non-thermiques/
 │       │   └── euler_implicite.py
 │       ├── synchrotron.py       # fonction F(x), émissivité
 │       └── photons.py           # n_ν(ν), n(ε)
-├── scripts/                     # un script = une figure du rapport
+├── scripts/                     # un script = une figure créer
 ├── notebooks/
 └── figures/
 
@@ -100,14 +100,11 @@ electrons-non-thermiques/
 | Fig. 1 | `scripts/fig01_...py` | `figures/fig01_....png` |
 | ... | ... | ... |
 
-## Résultats principaux
-
-figures clés avec une phrase d'interprétation chacune)
 
 
-## Limites et pistes
+## Limites
 
-Pas d'auto-absorption synchrotron, pas de Compton inverse, milieu homogène, échappement à taux constant.
+Pas d'auto-absorption synchrotron, pas de Compton inverse, milieu homogène, échappement constant.
 
 
 ## Références bibliographiques
