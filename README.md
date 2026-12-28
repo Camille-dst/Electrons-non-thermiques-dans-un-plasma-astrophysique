@@ -2,7 +2,7 @@
 
 Projet de physique numérique (M1) — Université Paris Cité  
 **Encadrant :** Matteo Cerruti  
-Rapport complet : [docs/rapport.pdf](docs/rapport.pdf)
+Rapport complet : 
 
 ## Description du projet
 Ce projet vise à résoudre numériquement l'équation d'évolution de la distribution en énergie $N(\gamma, t)$ d'électrons relativistes dans un plasma astrophysique soumis à un refroidissement synchrotron et un échappement depuis zone d'émission.
